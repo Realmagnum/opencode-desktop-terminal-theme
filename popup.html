@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OpenCode Terminal Theme</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon48.png" alt="" width="24" height="24" />
+      <div class="title-wrap">
+        <h1 id="i18n-title">Terminal Theme</h1>
+        <span class="badge">OpenCode Web</span>
+      </div>
+      <label class="switch" for="enabled" title="On / Off">
+        <input type="checkbox" id="enabled" />
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+      </label>
+    </header>
+
+    <main id="main" hidden>
+      <section class="card">
+        <div class="section-head">
+          <h2 id="i18n-scope-title">Application Scope</h2>
+          <p id="i18n-scope-desc">Apply console styling to all themes or override a specific theme only.</p>
+        </div>
+        <div class="radios" role="radiogroup" aria-labelledby="i18n-scope-title">
+          <label class="radio">
+            <input type="radio" name="mode" value="specific" id="mode-specific" />
+            <span id="i18n-scope-specific">Override specific theme only</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="mode" value="all" id="mode-all" />
+            <span id="i18n-scope-all">Apply to all themes</span>
+          </label>
+        </div>
+        <div id="target-block">
+          <label class="field-label" for="target-theme" id="i18n-target-title">Target Theme to Override</label>
+          <p class="field-desc" id="i18n-target-desc">
+            When this theme is active in Settings → Appearance, the console palette will override it.
+          </p>
+          <select id="target-theme"></select>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2 id="i18n-palette-title">Terminal Token Palette</h2>
+          <p id="i18n-palette-desc">Authentic TUI tokens applied to all session text:</p>
+        </div>
+        <div class="palette" id="palette"></div>
+      </section>
+
+      <section class="card" id="site-card">
+        <div class="section-head">
+          <h2 id="i18n-site-title">This Site</h2>
+          <p id="site-status">…</p>
+        </div>
+        <button type="button" id="enable-site" class="btn" hidden>Enable on this site</button>
+        <div id="extra-origins"></div>
+      </section>
+
+      <footer>
+        <span id="saved-hint" class="saved-hint" hidden>Saved</span>
+        <button type="button" id="reset" class="btn btn-ghost">Reset to Defaults</button>
+      </footer>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
