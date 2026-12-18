@@ -62,6 +62,19 @@ The palette follows the app's `color-scheme`. Prose and composer text switch to 
 
 ---
 
+## 🌐 Web version (Chrome extension)
+
+The same console TUI palette is also available for **OpenCode Web** as a Chrome extension (Manifest V3, no build step), imported here under [`web-extension/`](./web-extension/README.md):
+
+- Applies to **all session text** — assistant markdown, user messages, plain-text parts, reasoning and bash output.
+- Same settings as the desktop plugin: scope (`Override specific theme only` / `Apply to all themes`), target theme (all 47 web themes) and the six terminal tokens.
+- Works on `localhost` / `127.0.0.1` out of the box; any remote or tunneled address can be enabled per-site from the popup.
+
+Install: open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select this `web-extension/` directory.  
+📄 [English documentation](./web-extension/README.md) · 📄 [Документация на русском](./web-extension/README_RU.md)
+
+---
+
 ## 🚀 Installation
 
 ### Option 1: Local Plugin (Recommended)
@@ -104,6 +117,7 @@ opencode-desktop-terminal-theme/
 │   └── index.js             # Plugin root entry
 ├── themes/
 │   └── opencode-tui.json    # Original TUI theme specification
+├── web-extension/            # Chrome extension for OpenCode Web (see its README)
 ├── package.json
 ├── LICENSE                   # MIT License
 ├── README.md                 # English documentation
