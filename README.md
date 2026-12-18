@@ -9,7 +9,8 @@ While the OpenCode TUI renders rich, readable, distinct colors for every markdow
 
 1. Open `chrome://extensions`
 2. Enable **Developer mode** (top right)
-3. Click **Load unpacked** and select this directory
+3. Click **Load unpacked** and select this directory (`web-extension/` inside the
+   [opencode-desktop-terminal-theme](https://github.com/Realmagnum/opencode-desktop-terminal-theme) repository)
 
 The extension activates automatically on `http://localhost/*` and `http://127.0.0.1/*`. For a remote or tunneled server, open the OpenCode web UI, click the extension icon, and press **Enable on this site** — the extension then asks for one origin permission and registers itself there. The content script self-checks for OpenCode app markers before doing anything, so extra origins are safe.
 

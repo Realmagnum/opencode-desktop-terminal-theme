@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "description": "Applies the authentic OpenCode TUI console palette to all session text in the OpenCode web UI.",
   "author": "Realmagnum",
-  "homepage_url": "https://github.com/Realmagnum/opencode-web-terminal-theme",
+  "homepage_url": "https://github.com/Realmagnum/opencode-desktop-terminal-theme/tree/main/web-extension",
   "permissions": ["storage", "activeTab", "scripting"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
   "content_scripts": [
