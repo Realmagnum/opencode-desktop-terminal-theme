@@ -2,13 +2,19 @@
   "manifest_version": 3,
   "name": "OpenCode Web Terminal Theme",
   "short_name": "OC Terminal Theme",
-  "version": "1.0.0",
-  "description": "Applies the authentic OpenCode TUI console palette to all session text in the OpenCode web UI.",
+  "version": "2.0.0",
+  "description": "Applies the authentic OpenCode TUI console palette to OpenCode Web >= 2.6.0 (Rune WASM via themes.json) and legacy <= 2.5.1 (DOM CSS).",
   "author": "Realmagnum",
   "homepage_url": "https://github.com/Realmagnum/opencode-desktop-terminal-theme/tree/main/web-extension",
   "permissions": ["storage", "activeTab", "scripting"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
   "content_scripts": [
+    {
+      "matches": ["http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["shared.js", "fetch-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
     {
       "matches": ["http://localhost/*", "http://127.0.0.1/*"],
       "js": ["shared.js", "content.js"],

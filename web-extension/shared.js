@@ -216,5 +216,120 @@ ${prefix}[data-component="dock-prompt"] textarea {
 `
   }
 
-  global.OCTT = { DEFAULTS, THEMES, generateCss, sanitizeId }
+  const STORAGE_KEY = "__octt_rune_settings_v1"
+
+  function toRgbaHex(hex, fallback) {
+    const raw = String(hex || fallback || "#000000").trim()
+    if (/^#[0-9a-f]{8}$/i.test(raw)) return raw.toLowerCase()
+    if (/^#[0-9a-f]{6}$/i.test(raw)) return (raw + "ff").toLowerCase()
+    return String(fallback || "#000000ff").toLowerCase()
+  }
+
+  // Pure-JS equivalent of `color-mix(in srgb, <hex> 62%, #000)` for Rune's
+  // resolved `#rrggbbaa` theme catalog tokens in light mode.
+  function darkenForLight(hex, fallback) {
+    const rgba = toRgbaHex(hex, fallback)
+    const r = Math.round(parseInt(rgba.slice(1, 3), 16) * 0.62)
+    const g = Math.round(parseInt(rgba.slice(3, 5), 16) * 0.62)
+    const b = Math.round(parseInt(rgba.slice(5, 7), 16) * 0.62)
+    const h = (n) => n.toString(16).padStart(2, "0")
+    return `#${h(r)}${h(g)}${h(b)}ff`
+  }
+
+  // Generates resolved `#rrggbbaa` token overrides for OpenCode Web >= 2.6.0
+  // (Rune WASM `themes.json`). Standard UI surfaces, sidebar contrast, links,
+  // and `syntax-*` work on stock 2.6+; `markdown-*` prose tokens activate when
+  // the host includes anomalyco/opencode#73517.
+  function generateRuneOverrides(s) {
+    const headings = s.headingsColor || DEFAULTS.headingsColor
+    const bold = s.boldColor || DEFAULTS.boldColor
+    const inlineCode = s.inlineCodeColor || DEFAULTS.inlineCodeColor
+    const listNumbers = s.listNumbersColor || DEFAULTS.listNumbersColor
+    const listBullets = s.listBulletsColor || DEFAULTS.listBulletsColor
+    const inactive = s.inactiveBrightness || DEFAULTS.inactiveBrightness
+
+    const dark = {
+      "background-bg-base": "#0a0a0aff",
+      "background-bg-deep": "#030303ff",
+      "background-bg-layer-01": "#141414ff",
+      "background-bg-layer-02": "#1e1e1eff",
+      "background-stronger": "#141414ff",
+      "text-stronger": "#ffffffff",
+      "text-base": "#eeeeeeff",
+      "text-text-base": "#eeeeeeff",
+      "text-text-muted": "#b5b5b5ff",
+      "text-text-faint": toRgbaHex(inactive, "#8a8a8aff"),
+      "icon-icon-muted": toRgbaHex(inactive, "#8a8a8aff"),
+      "text-text-accent": toRgbaHex(listNumbers, "#56b6c2ff"),
+      "text-text-accent-hover": "#68d0ddff",
+      "border-border-base": "#484848ff",
+      "border-border-muted": "#303030ff",
+      "syntax-comment": "#808080ff",
+      "syntax-keyword": toRgbaHex(headings, "#9d7cd8ff"),
+      "syntax-primitive": toRgbaHex(listBullets, "#fab283ff"),
+      "syntax-variable": "#e06c75ff",
+      "syntax-string": toRgbaHex(inlineCode, "#7fd88fff"),
+      "syntax-constant": toRgbaHex(bold, "#f5a742ff"),
+      "syntax-type": "#e5c07bff",
+      "syntax-operator": toRgbaHex(listNumbers, "#56b6c2ff"),
+      "syntax-punctuation": "#eeeeeeff",
+      "syntax-property": toRgbaHex(listNumbers, "#56b6c2ff"),
+      "syntax-info": toRgbaHex(listNumbers, "#56b6c2ff"),
+      "syntax-diff-add": "#4fd6beff",
+      "syntax-diff-delete": "#c53b53ff",
+      "markdown-heading": toRgbaHex(headings, "#9d7cd8ff"),
+      "markdown-strong": toRgbaHex(bold, "#f5a742ff"),
+      "markdown-code": toRgbaHex(inlineCode, "#7fd88fff"),
+      "markdown-code-background": "#00000000",
+      "markdown-link": toRgbaHex(listNumbers, "#56b6c2ff"),
+      "markdown-link-hover": "#68d0ddff",
+      "markdown-quote": "#e5c07bff",
+      "markdown-quote-rule": toRgbaHex(listNumbers, "#56b6c2ff"),
+      "markdown-horizontal-rule": "#484848ff",
+    }
+
+    const light = {
+      "background-bg-base": "#ffffffff",
+      "background-bg-deep": "#fafafaff",
+      "background-bg-layer-01": "#f5f5f5ff",
+      "background-bg-layer-02": "#eeeeeeff",
+      "background-stronger": "#f5f5f5ff",
+      "text-stronger": "#111111ff",
+      "text-base": "#242424ff",
+      "text-text-base": "#242424ff",
+      "text-text-muted": "#4e4e4eff",
+      "text-text-faint": darkenForLight(inactive, "#8a8a8aff"),
+      "icon-icon-muted": darkenForLight(inactive, "#8a8a8aff"),
+      "text-text-accent": "#0b6e7fff",
+      "text-text-accent-hover": "#077786ff",
+      "border-border-base": "#b8b8b8ff",
+      "border-border-muted": "#d4d4d4ff",
+      "syntax-comment": "#8a8a8aff",
+      "syntax-keyword": darkenForLight(headings, "#9d7cd8ff"),
+      "syntax-primitive": "#3b7dd8ff",
+      "syntax-variable": "#d1383dff",
+      "syntax-string": darkenForLight(inlineCode, "#7fd88fff"),
+      "syntax-constant": darkenForLight(bold, "#f5a742ff"),
+      "syntax-type": "#b0851fff",
+      "syntax-operator": "#318795ff",
+      "syntax-punctuation": "#242424ff",
+      "syntax-property": "#318795ff",
+      "syntax-info": "#318795ff",
+      "syntax-diff-add": "#1e725cff",
+      "syntax-diff-delete": "#c53b53ff",
+      "markdown-heading": darkenForLight(headings, "#9d7cd8ff"),
+      "markdown-strong": darkenForLight(bold, "#f5a742ff"),
+      "markdown-code": darkenForLight(inlineCode, "#7fd88fff"),
+      "markdown-code-background": "#00000000",
+      "markdown-link": "#0b6e7fff",
+      "markdown-link-hover": "#077786ff",
+      "markdown-quote": "#7a5c12ff",
+      "markdown-quote-rule": "#0b6e7fff",
+      "markdown-horizontal-rule": "#d4d4d4ff",
+    }
+
+    return { light, dark }
+  }
+
+  global.OCTT = { DEFAULTS, THEMES, STORAGE_KEY, generateCss, generateRuneOverrides, sanitizeId }
 })(globalThis)

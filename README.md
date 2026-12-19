@@ -16,7 +16,7 @@ Pick the artifact that matches your OpenCode version:
 | **Desktop `>= 2.6.0` (Rune)** | **Native Theme JSON** *(simplest)* or **Psychoscript Plugin** | [`themes/opencode-desktop-terminal.json`](./themes/opencode-desktop-terminal.json) or [`gui/`](./gui/) | UI surfaces, sidebar contrast, links, and fenced code `syntax-*` work on stock `2.6.0+`. Full Markdown prose colors (`markdown-*`) require [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517) (verified on custom Windows x64 build). |
 | **CLI / TUI (all versions)** | **TUI Theme JSON** | [`themes/opencode-tui.json`](./themes/opencode-tui.json) | Full native TUI Markdown + syntax colors. |
 | **Desktop `<= 2.5.1` (Electron)** | **Legacy Electron Plugin** | [`legacy/electron-plugin/`](./legacy/electron-plugin/) | Frozen archive for pre-Rune Electron builds. |
-| **Web `<= 2.5.1` (DOM)** | **Legacy Chrome Extension** | [`legacy/web-extension/`](./legacy/web-extension/) | Frozen archive for pre-Rune Web builds. |
+| **Web `>= 2.6.0` & `<= 2.5.1`** | **Chrome Extension (`v2.0.0`)** | [`web-extension/`](./web-extension/) | Dual-mode: intercepts `themes.json` on Rune Web `>= 2.6.0` (also registers `OpenCode Terminal (TUI)`), and falls back to CSS injection on legacy `<= 2.5.1`. |
 
 *(Related upstream issues/PR: [#61221](https://github.com/anomalyco/opencode/issues/61221), [#72255](https://github.com/anomalyco/opencode/issues/72255), and our Rune PR [#73517](https://github.com/anomalyco/opencode/pull/73517)).*
 
@@ -73,9 +73,9 @@ opencode-desktop-terminal-theme/
 ├── themes/
 │   ├── opencode-desktop-terminal.json  # Standalone native theme for Desktop >= 2.6.0
 │   └── opencode-tui.json               # TUI theme for CLI/TUI (all versions)
-├── legacy/                             # Archived solutions for OpenCode <= 2.5.1
-│   ├── electron-plugin/                # Legacy Electron CSS-injection plugin
-│   └── web-extension/                  # Legacy Chrome MV3 extension for Web DOM
+├── web-extension/                      # Chrome MV3 extension for OpenCode Web >= 2.6.0 (Rune) & <= 2.5.1
+├── legacy/                             # Archived solutions for OpenCode Desktop <= 2.5.1
+│   └── electron-plugin/                # Legacy Electron CSS-injection plugin
 ├── package.json                        # v2.0.0 ("./gui-experimental": "./gui/plugin.toml")
 ├── README.md
 ├── README_RU.md

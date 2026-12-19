@@ -16,7 +16,7 @@
 | **Desktop `>= 2.6.0` (Rune)** | **Нативная тема JSON** *(проще всего)* или **Psychoscript-плагин** | [`themes/opencode-desktop-terminal.json`](./themes/opencode-desktop-terminal.json) или [`gui/`](./gui/) | Фон, контраст сайдбара, ссылки и `syntax-*` в блоках кода работают на стоковом `2.6.0+`. Полная раскраска Markdown-прозы (`markdown-*`) требует [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517) (проверено на пересобранном Windows x64 клиенте). |
 | **CLI / TUI (все версии)** | **TUI-тема JSON** | [`themes/opencode-tui.json`](./themes/opencode-tui.json) | Полная нативная поддержка всех цветов TUI. |
 | **Desktop `<= 2.5.1` (Electron)** | **Legacy Electron-плагин** | [`legacy/electron-plugin/`](./legacy/electron-plugin/) | Замороженный архив для старых Electron-сборок. |
-| **Web `<= 2.5.1` (DOM)** | **Legacy Chrome-расширение** | [`legacy/web-extension/`](./legacy/web-extension/) | Замороженный архив для старой DOM-веб-версии. |
+| **Web `>= 2.6.0` и `<= 2.5.1`** | **Chrome-расширение (`v2.0.0`)** | [`web-extension/`](./web-extension/) | Двухрежимное: перехватывает `themes.json` в Rune Web `>= 2.6.0` (и добавляет тему `OpenCode Terminal (TUI)`), а на старом `<= 2.5.1` инжектирует CSS. |
 
 *(Связанные upstream-обсуждения и PR: [#61221](https://github.com/anomalyco/opencode/issues/61221), [#72255](https://github.com/anomalyco/opencode/issues/72255), наш PR для Rune [#73517](https://github.com/anomalyco/opencode/pull/73517)).*
 
@@ -73,9 +73,9 @@ opencode-desktop-terminal-theme/
 ├── themes/
 │   ├── opencode-desktop-terminal.json  # Отдельная нативная тема для Desktop >= 2.6.0
 │   └── opencode-tui.json               # Тема для консольного CLI/TUI (все версии)
-├── legacy/                             # Архив решений для OpenCode <= 2.5.1
-│   ├── electron-plugin/                # Старый Electron-плагин с CSS-инъекцией
-│   └── web-extension/                  # Старое расширение Chrome MV3 для Web DOM
+├── web-extension/                      # Расширение Chrome для OpenCode Web >= 2.6.0 (Rune) и <= 2.5.1
+├── legacy/                             # Архив решений для OpenCode Desktop <= 2.5.1
+│   └── electron-plugin/                # Старый Electron-плагин с CSS-инъекцией
 ├── package.json                        # v2.0.0 ("./gui-experimental": "./gui/plugin.toml")
 ├── README.md
 ├── README_RU.md

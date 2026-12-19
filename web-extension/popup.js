@@ -38,7 +38,7 @@ const I18N = {
     "site.other": "Not an OpenCode page or address unavailable. Open the OpenCode web UI and reopen this popup.",
     "site.extra": "Extra origins",
     "site.remove": "Remove",
-    "saved": "Saved",
+    "saved": "Saved (reload tab on 2.6+)",
   },
   ru: {
     "title": "Тема терминала",
@@ -65,7 +65,7 @@ const I18N = {
     "site.other": "Это не страница OpenCode, либо адрес недоступен. Откройте веб-интерфейс OpenCode и снова вызовите расширение.",
     "site.extra": "Дополнительные источники",
     "site.remove": "Удалить",
-    "saved": "Сохранено",
+    "saved": "Сохранено (обновите вкладку в 2.6+)",
   },
 }
 
@@ -188,6 +188,10 @@ function scriptIdFor(origin) {
   return "oc-terminal-theme-" + origin.replace(/^https?:\/\//, "").replace(/[^a-z0-9.-]/gi, "_")
 }
 
+function mainScriptIdFor(origin) {
+  return "oc-terminal-theme-main-" + origin.replace(/^https?:\/\//, "").replace(/[^a-z0-9.-]/gi, "_")
+}
+
 async function initSiteSection() {
   const status = $("#site-status")
   const enableBtn = $("#enable-site")
@@ -201,7 +205,9 @@ async function initSiteSection() {
   }
 
   const registered = await chrome.scripting.getRegisteredContentScripts()
-  const extras = registered.filter((s) => s.id.startsWith("oc-terminal-theme-"))
+  const extras = registered.filter(
+    (s) => s.id.startsWith("oc-terminal-theme-") && !s.id.startsWith("oc-terminal-theme-main-")
+  )
 
   if (origin && BUILTIN_ORIGIN.test(origin)) {
     status.textContent = t("site.covered")
@@ -219,6 +225,13 @@ async function initSiteSection() {
           return
         }
         await chrome.scripting.registerContentScripts([
+          {
+            id: mainScriptIdFor(origin),
+            matches: [`${origin}/*`],
+            js: ["shared.js", "fetch-hook.js"],
+            runAt: "document_start",
+            world: "MAIN",
+          },
           {
             id: scriptIdFor(origin),
             matches: [`${origin}/*`],
@@ -251,7 +264,12 @@ async function initSiteSection() {
     remove.textContent = "×"
     remove.title = t("site.remove")
     remove.addEventListener("click", async () => {
-      await chrome.scripting.unregisterContentScripts({ ids: [script.id] })
+      const mainId = script.id.replace("oc-terminal-theme-", "oc-terminal-theme-main-")
+      try {
+        await chrome.scripting.unregisterContentScripts({ ids: [script.id, mainId] })
+      } catch {
+        await chrome.scripting.unregisterContentScripts({ ids: [script.id] })
+      }
       try {
         await chrome.permissions.remove({ origins: [script.matches] })
       } catch {

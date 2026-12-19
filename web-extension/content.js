@@ -1,9 +1,11 @@
-// content.js — injects the terminal theme stylesheet into the OpenCode web UI.
+// content.js — dual-mode bridge for OpenCode Web Terminal Theme.
 //
-// Runs on localhost/127.0.0.1 by default (manifest matches) and on any origin
-// the user enabled from the popup (dynamically registered content script).
-// The script self-checks for OpenCode app markers before doing anything, so
-// extra origins are safe, and silently does nothing on other sites.
+// 1. OpenCode Web >= 2.6.0 (Rune WASM): mirrors chrome.storage.sync settings
+//    into window.localStorage under OCTT.STORAGE_KEY so fetch-hook.js (running
+//    in world: "MAIN" at document_start) can read them synchronously when WASM
+//    fetches `themes.json`.
+// 2. Legacy OpenCode Web <= 2.5.1 (DOM): injects the terminal theme <style>
+//    element and updates it live on storage changes.
 
 (() => {
   "use strict"
@@ -12,11 +14,20 @@
   const MAX_TRIES = 20
   const RETRY_MS = 500
 
-  // The web app boots asynchronously; markers can appear a moment later.
-  function looksLikeOpencode() {
-    if (document.querySelector('link[rel~="icon"][href*="/icons/"][href$=".ico"]')) return true
+  function isRuneWeb() {
+    if (document.querySelector('script[src*="boot.js"]')) return true
+    if (document.querySelector("canvas") && /^OpenCode/.test(document.title)) return true
+    return false
+  }
+
+  function looksLikeLegacyOpencode() {
     if (document.querySelector('[data-component="dock-prompt"], [data-component="user-message"], [data-component="markdown"]')) return true
+    if (document.querySelector('link[rel~="icon"][href*="/icons/"][href$=".ico"]')) return true
     return document.getElementById("root") !== null && /^OpenCode/.test(document.title)
+  }
+
+  function looksLikeOpencode() {
+    return isRuneWeb() || looksLikeLegacyOpencode()
   }
 
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -27,6 +38,14 @@
       await sleep(RETRY_MS)
     }
     return false
+  }
+
+  function syncToLocalStorage(settings) {
+    try {
+      window.localStorage.setItem(OCTT.STORAGE_KEY, JSON.stringify(settings))
+    } catch {
+      /* ignore restricted storage */
+    }
   }
 
   function ensureStyleEl() {
@@ -40,6 +59,13 @@
   }
 
   function apply(settings) {
+    syncToLocalStorage(settings)
+    // On Rune Web >= 2.6.0, fetch-hook.js applies tokens via `themes.json`;
+    // skip injecting legacy DOM CSS.
+    if (isRuneWeb()) {
+      document.getElementById(STYLE_ID)?.remove()
+      return
+    }
     if (!settings.enabled) {
       document.getElementById(STYLE_ID)?.remove()
       return

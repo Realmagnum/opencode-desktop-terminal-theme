@@ -3,7 +3,8 @@
 This folder preserves the original DOM/CSS-based implementations that were built for **OpenCode `<= 2.5.1`**:
 
 - [`electron-plugin/`](./electron-plugin/) — Legacy OpenCode Desktop (Electron) GUI plugin (`@opencode/plugin/gui` + `<Style>` CSS injection, SolidJS settings page).
-- [`web-extension/`](./web-extension/) — Legacy Chrome MV3 extension for OpenCode Web (`<= 2.5.1` DOM client).
+
+*(Note: the Chrome extension for OpenCode Web was upgraded to `v2.0.0` with Rune `themes.json` interception and moved back to [`../web-extension/`](../web-extension/).)*
 
 Starting with **OpenCode `2.6.0`**, both OpenCode Desktop and OpenCode Web migrated from Electron/DOM to the native **Rust / Rune** renderer. CSS injection can no longer style the conversation timeline.
 
