@@ -1,130 +1,89 @@
 # opencode-desktop-terminal-theme
 
-> **Аутентичная консольная цветовая палитра OpenCode TUI для OpenCode Desktop.**  
-> *Authentic OpenCode TUI console markdown colors and theme styling for OpenCode Desktop.*
+> **Аутентичная консольная тема OpenCode TUI и цвета Markdown для OpenCode Desktop (`>= 2.6.0` Rune), TUI и legacy Electron (`<= 2.5.1`).**  
+> 🌐 *[English documentation](./README.md)* · 🤖 *[Матрица версий для AI-агентов (AGENTS.md)](./AGENTS.md)*
 
 ---
 
-## 📖 Описание / Description
+## ⚠️ Совместимость по версиям OpenCode
 
-В десктопном приложении OpenCode (на базе Electron) компонент рендеринга Markdown (`[data-component="markdown"]`) принудительно отображает заголовки, списки и инлайн-код в базовом сером цвете (`var(--v2-text-text-base)`), а также рисует серые фоновые плашки вокруг инлайн-кода. 
+Начиная с **OpenCode `2.6.0`**, OpenCode Desktop и OpenCode Web переехали с Electron/DOM на нативный движок **Rust / Rune**. Чат больше не рендерится через HTML/CSS, поэтому старый Electron-плагин с CSS-инъекцией (`<= 2.5.1`) в версиях `>= 2.6.0` не работает.
 
-Из-за этого сессия в Desktop-клиенте выглядит монохромной, в то время как в консольном терминале (**OpenCode TUI**) тот же самый диалог раскрашен в яркие, контрастные и легко читаемые цвета.
+Выберите вариант под вашу версию OpenCode:
 
-Данный плагин восстанавливает **100% идентичность консольной темы OpenCode TUI** внутри десктопного приложения через официальный механизм расширений GUI (`@opencode/plugin/gui`).
-
-*(Связано с upstream issue [#61221](https://github.com/anomalyco/opencode/issues/61221) и [#54235](https://github.com/anomalyco/opencode/issues/54235)).*
-
----
-
-## ✨ Что меняется / Key Features
-
-- **Отдельный раздел в настройках**: Страница управления в боковом меню настроек (**Settings → Terminal Theme**).
-- **Выбор области действия (Scope)**:
-  - **Подменять только выбранную тему** (по умолчанию `Solarized`, не затрагивая остальные).
-  - **Применять ко всем темам** глобально.
-- **Заголовки (`h1`–`h6`)**: фирменный лавандово-фиолетовый цвет консоли (`#9d7cd8`, `$hue.accent.200`).
-- **Жирный текст (`**bold**`, `strong`)**: тёплый янтарно-горчичный оттенок (`#f5a742`, `markdown.strong`).
-- **Курсив (`*italic*`, `em`)**: золотистый цвет (`#e5c07b`, `markdown.emphasis`).
-- **Инлайн-код (`code`)**: яркий салатово-зелёный (`#7fd88f`, `$hue.green.200`) **без раздражающей серой подложки** (`background: transparent`).
-- **Нумерованные списки (`1.`, `2.`, `3.`)**: бирюзово-голубые маркеры (`#56b6c2`, `$hue.cyan.200`).
-- **Маркированные списки (`•`)**: персиково-оранжевые маркеры (`#fab283`, `$hue.interactive.200`).
-- **Ссылки (`a`)**: бирюзово-голубые (`#56b6c2`).
-- **Цитаты (`blockquote`)**: золотистый текст с бирюзовой вертикальной чертой слева.
-- **Поле ввода (Composer / Prompt)**: зафиксирован чистый белый цвет набираемого текста (`#ffffff`).
-- **Обычный текст сообщений**: комфортный светло-серый консольный текст (`#eeeeee`).
-
----
-
-## 🎨 Спецификация токенов / Design Tokens Reference
-
-| Элемент Markdown | Токен в TUI | HEX-цвет | Визуальный цвет |
+| Ваша версия OpenCode | Что использовать | Путь в репозитории | Особенности |
 |---|---|---|---|
-| **Заголовки (`h1`–`h6`)** | `$hue.accent.200` | `#9d7cd8` | 🪻 Лавандово-фиолетовый |
-| **Жирный текст (`strong`)** | `markdown.strong` | `#f5a742` | 🍯 Янтарно-горчичный |
-| **Курсив (`em`)** | `markdown.emphasis` | `#e5c07b` | 🌾 Золотистый |
-| **Инлайн-код (`code`)** | `$hue.green.200` | `#7fd88f` | 🍃 Салатово-зелёный |
-| **Списки нумерованные (`ol`)** | `$hue.cyan.200` | `#56b6c2` | 🌊 Бирюзово-голубой |
-| **Списки маркеры (`ul`)** | `$hue.interactive.200` | `#fab283` | 🍑 Персиково-оранжевый |
-| **Ссылки (`a`)** | `$hue.cyan.200` | `#56b6c2` | 🌊 Бирюзово-голубой |
-| **Цитаты (`blockquote`)** | `markdown.blockQuote` | `#e5c07b` | 🌾 Золотистый |
-| **Разделители (`hr`)** | `$hue.neutral.400` | `#484848` | ⬛ Графитовый |
-| **Поле ввода промпта** | `formfield.base` | `#ffffff` | ⚪ Чистый белый |
-| **Обычный текст** | `$hue.neutral.200` | `#eeeeee` | 🔘 Светло-серый |
+| **Desktop `>= 2.6.0` (Rune)** | **Нативная тема JSON** *(проще всего)* или **Psychoscript-плагин** | [`themes/opencode-desktop-terminal.json`](./themes/opencode-desktop-terminal.json) или [`gui/`](./gui/) | Фон, контраст сайдбара, ссылки и `syntax-*` в блоках кода работают на стоковом `2.6.0+`. Полная раскраска Markdown-прозы (`markdown-*`) требует [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517) (проверено на пересобранном Windows x64 клиенте). |
+| **CLI / TUI (все версии)** | **TUI-тема JSON** | [`themes/opencode-tui.json`](./themes/opencode-tui.json) | Полная нативная поддержка всех цветов TUI. |
+| **Desktop `<= 2.5.1` (Electron)** | **Legacy Electron-плагин** | [`legacy/electron-plugin/`](./legacy/electron-plugin/) | Замороженный архив для старых Electron-сборок. |
+| **Web `<= 2.5.1` (DOM)** | **Legacy Chrome-расширение** | [`legacy/web-extension/`](./legacy/web-extension/) | Замороженный архив для старой DOM-веб-версии. |
+
+*(Связанные upstream-обсуждения и PR: [#61221](https://github.com/anomalyco/opencode/issues/61221), [#72255](https://github.com/anomalyco/opencode/issues/72255), наш PR для Rune [#73517](https://github.com/anomalyco/opencode/pull/73517)).*
 
 ---
 
-## 🌐 Веб-версия / Web version (расширение Chrome)
+## 🚀 Установка для OpenCode Desktop `>= 2.6.0` (Rune)
 
-Та же консольная палитра OpenCode TUI доступна для **OpenCode Web** в виде расширения Chrome (Manifest V3, без сборки), импортированного в [`web-extension/`](./web-extension/README_RU.md):
+### Способ A: Отдельный JSON-файл темы (рекомендуется, без плагинов)
 
-- Применяется ко **всему тексту сессии** — markdown ассистента, сообщения пользователя, простые текстовые части, reasoning и вывод bash.
-- Те же настройки, что у десктопного плагина: область применения (`Подменять только выбранную тему` / `Применять ко всем темам`), целевая тема (все 47 тем веб-версии) и шесть токенов терминала.
-- Работает на `localhost` / `127.0.0.1` сразу; любой удалённый или туннельный адрес включается на сайте из попапа.
+OpenCode Desktop `2.6.0+` умеет сам подхватывать и перезагружать кастомные темы из `~/.config/opencode/themes/` (или `$OPENCODE_CONFIG_DIR/themes/`):
 
-Установка: откройте `chrome://extensions`, включите **Режим разработчика**, нажмите **Загрузить распакованное расширение** и выберите каталог `web-extension/`.  
-📄 [Документация на русском](./web-extension/README_RU.md) · 📄 [English documentation](./web-extension/README.md)
+1. Скопируйте [`themes/opencode-desktop-terminal.json`](./themes/opencode-desktop-terminal.json) в папку тем OpenCode:
+   - **macOS / Linux:** `~/.config/opencode/themes/opencode-desktop-terminal.json`
+   - **Windows:** `%USERPROFILE%\.config\opencode\themes\opencode-desktop-terminal.json`
+2. Откройте **Settings → Appearance → Theme** и выберите **OpenCode Terminal (TUI)**.
 
----
+### Способ B: Psychoscript GUI-плагин (`gui/`)
 
-## 🚀 Установка / Installation
+Корневой `package.json` (`v2.0.0`) экспортирует `./gui-experimental` напрямую на [`gui/plugin.toml`](./gui/plugin.toml) (плагин без сборки, регистрирует тему через `ctx.AddTheme()`):
 
-### Способ 1: Локальный плагин (рекомендуемый)
+1. Клонируйте репозиторий в `~/.config/opencode/plugins/opencode-desktop-terminal-theme` (или установите через `opencode plugin add`).
+2. Выберите **OpenCode Terminal (TUI)** в **Settings → Appearance → Theme**.
 
-1. Клонируйте репозиторий в каталог плагинов OpenCode:
-   ```bash
-   mkdir -p ~/.config/opencode/plugins
-   git clone https://github.com/Realmagnum/opencode-desktop-terminal-theme.git ~/.config/opencode/plugins/opencode-desktop-terminal-theme
-   ```
-
-2. Добавьте плагин в ваш `~/.config/opencode/opencode.json` (или `opencode.jsonc`):
-   ```json
-   {
-     "plugins": [
-       "opencode-desktop-terminal-theme"
-     ]
-   }
-   ```
-
-3. Перезапустите OpenCode Desktop или нажмите **`Cmd + R`** (в окне приложения) для перезагрузки.
+> **Про цвета Markdown на стоковом `2.6.0`–`2.6.4`:**  
+> В стоковом Rune Desktop функция `markdown_style()` пока не читает токены `markdown-*`, поэтому заголовки, жирный текст и инлайн-код остаются монохромными до принятия [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517) (или при использовании сборки с этим патчем). Как только хост поддерживает токены, тема автоматически раскрашивает заголовки в лавандовый, жирный в янтарный, инлайн-код в салатовый без серой плашки, цитаты в золотистый с бирюзовой полосой и делители `hr`.
 
 ---
 
-### Способ 2: Установка из каталога проекта / Symlink
+## 🎨 Таблица токенов (Dark / Light)
 
-Если репозиторий уже склонирован в вашей рабочей директории:
-```bash
-ln -s "$(pwd)" ~/.config/opencode/plugins/opencode-desktop-terminal-theme
-```
+| Элемент | Токен (`v2Overrides` / `overrides`) | Dark HEX | Light HEX |
+|---|---|---|---|
+| **Заголовки (`h1`–`h6`)** | `markdown-heading` | `#9d7cd8` | `#614d86` |
+| **Жирный текст (`strong`)** | `markdown-strong` | `#f5a742` | `#986729` |
+| **Текст инлайн-кода** | `markdown-code` | `#7fd88f` | `#2d7a46` |
+| **Фон инлайн-кода** | `markdown-code-background` | `#00000000` (прозрачный) | `#00000000` (прозрачный) |
+| **Ссылки** | `markdown-link` / `text-text-accent` | `#56b6c2` | `#0b6e7f` |
+| **Цитаты (текст / полоса)** | `markdown-quote` / `markdown-quote-rule` | `#e5c07b` / `#56b6c2` | `#7a5c12` / `#0b6e7f` |
+| **Разделители (`hr`)** | `markdown-horizontal-rule` | `#484848` | `#d4d4d4` |
+| **Неактивные вкладки / иконки** | `text-text-faint` / `icon-icon-muted` | `#8a8a8a` | `#555555` |
+| **Проза / поле ввода** | `text-text-base` / `text-stronger` | `#eeeeee` / `#ffffff` | `#242424` / `#111111` |
+| **Подсветка блоков кода** | `syntax-*` | Палитра TUI | Светлая палитра TUI |
 
 ---
 
-## 📂 Структура репозитория / Repository Layout
+## 📂 Структура репозитория
 
 ```text
 opencode-desktop-terminal-theme/
-├── gui-experimental.cjs      # Точка входа GUI-плагина (CommonJS)
-├── dist/
-│   └── gui-experimental.cjs # Зеркало для exports
-├── src/
-│   └── index.js             # Точка входа плагина
+├── AGENTS.md                           # Матрица версий и правила для AI-агентов
+├── gui/                                # OpenCode Desktop >= 2.6.0 (Psychoscript-плагин)
+│   ├── plugin.toml                     # Манифест (contract = "1.15")
+│   └── init.js                         # Регистрация темы через ctx.AddTheme()
 ├── themes/
-│   └── opencode-tui.json    # Полный файл темы консоли TUI (для CLI)
-├── web-extension/            # Расширение Chrome для OpenCode Web (см. его README)
-├── package.json
-├── LICENSE                   # MIT License
-└── README.md
+│   ├── opencode-desktop-terminal.json  # Отдельная нативная тема для Desktop >= 2.6.0
+│   └── opencode-tui.json               # Тема для консольного CLI/TUI (все версии)
+├── legacy/                             # Архив решений для OpenCode <= 2.5.1
+│   ├── electron-plugin/                # Старый Electron-плагин с CSS-инъекцией
+│   └── web-extension/                  # Старое расширение Chrome MV3 для Web DOM
+├── package.json                        # v2.0.0 ("./gui-experimental": "./gui/plugin.toml")
+├── README.md
+├── README_RU.md
+└── LICENSE
 ```
 
 ---
 
-## 🛡️ Безопасность и обновления
-
-- Плагин **не изменяет файлы внутри `/Applications/OpenCode.app`** и не слетает при обновлениях приложения.
-- Плагин работает поверх любой выбранной темы оформления в Desktop.
-
----
-
-## 📜 Лицензия / License
+## 📜 Лицензия
 
 [MIT](LICENSE) © 2026 Realmagnum

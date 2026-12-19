@@ -1,0 +1,51 @@
+{
+  "name": "opencode-desktop-terminal-theme",
+  "version": "1.0.2",
+  "description": "Authentic console TUI markdown colors and theme styling for OpenCode Desktop",
+  "author": "Realmagnum <realmagnum@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Realmagnum/opencode-desktop-terminal-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Realmagnum/opencode-desktop-terminal-theme/issues"
+  },
+  "homepage": "https://github.com/Realmagnum/opencode-desktop-terminal-theme#readme",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-desktop",
+    "opencode-gui",
+    "opencode-theme",
+    "theme",
+    "terminal",
+    "tui",
+    "markdown"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "files": [
+    "dist",
+    "src",
+    "themes",
+    "gui-experimental.cjs",
+    "README_RU.md"
+  ],
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "vite build && cp dist/gui-experimental.cjs gui-experimental.cjs",
+    "check:dom": "node ../opencode-plugin-dom/scripts/check-dom.mjs ."
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.2.5",
+    "solid-js": "^1.9.18",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.6",
+    "vite-plugin-solid": "^2.11.15"
+  }
+}

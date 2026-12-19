@@ -1,108 +1,64 @@
 # opencode-desktop-terminal-theme
 
-> **Authentic OpenCode TUI console markdown colors and theme styling for OpenCode Desktop.**  
-> 🌐 *[Документация на русском языке (Russian documentation)](./README_RU.md)*
+> **Authentic OpenCode TUI console theme and Markdown colors for OpenCode Desktop (`>= 2.6.0` Rune), TUI, and legacy Electron (`<= 2.5.1`).**  
+> 🌐 *[Документация на русском языке (Russian documentation)](./README_RU.md)* · 🤖 *[Version matrix for AI agents](./AGENTS.md)*
 
 ---
 
-## 📖 Description
+## ⚠️ OpenCode Version Compatibility
 
-In OpenCode Desktop (Electron client), the Markdown rendering component (`[data-component="markdown"]`) defaults to a monochrome grey appearance for headings, list markers, and inline code, while rendering grey pill badges around inline code snippets.
+Starting with **OpenCode `2.6.0`**, OpenCode Desktop and OpenCode Web migrated from Electron/DOM to the native **Rust / Rune** renderer. Because the chat timeline is no longer rendered in HTML/CSS, the old Electron CSS-injection plugin (`<= 2.5.1`) no longer applies to `>= 2.6.0`.
 
-Meanwhile, the terminal version (**OpenCode TUI**) renders rich, readable, and distinct colors for every markdown element.
+Pick the artifact that matches your OpenCode version:
 
-This plugin brings **100% parity with the OpenCode TUI console theme** to OpenCode Desktop using the official GUI extension API (`@opencode/plugin/gui`).
-
-*(Related upstream discussions: [#61221](https://github.com/anomalyco/opencode/issues/61221) and [#54235](https://github.com/anomalyco/opencode/issues/54235)).*
-
----
-
-## ✨ Features
-
-- **Dedicated Settings Page**: Added to OpenCode Desktop Settings sidebar (**Settings → Terminal Theme**) with instant live preview.
-- **Flexible Scope Control**:
-  - **Override specific theme only** (e.g. `Solarized`, keeping all other themes untouched).
-  - **Apply to all themes** globally.
-- **Headings (`h1`–`h6`)**: Authentic console lavender purple (`#9d7cd8`, `$hue.accent.200`).
-- **Bold text (`**bold**`, `strong`)**: Warm mustard-amber (`#f5a742`, `markdown.strong`).
-- **Italic (`*italic*`, `em`)**: Soft golden (`#e5c07b`, `markdown.emphasis`).
-- **Inline code (`code`)**: Mint green (`#7fd88f`, `$hue.green.200`) with **transparent background** (removes the grey badge).
-- **Numbered lists (`1.`, `2.`, `3.`)**: Cyan blue list enumeration markers (`#56b6c2`, `$hue.cyan.200`).
-- **Bullet lists (`•`)**: Peach orange list bullet markers (`#fab283`, `$hue.interactive.200`).
-- **Links (`a`)**: Cyan blue (`#56b6c2`).
-- **Blockquotes (`blockquote`)**: Golden text with cyan accent bar.
-- **Sidebar & Inactive Sessions**: Soft readable silver (`#8a8a8a`), eliminating extreme dimming while keeping the active session prominent.
-- **Composer / Prompt Input**: Pure crisp white text (`#ffffff`).
-- **Prose text**: Comfortable light grey (`#eeeeee`, `neutral.200`).
-
----
-
-## 🌗 Light theme
-
-The palette follows the app's `color-scheme`. Prose and composer text switch to dark ink on light backgrounds (`light-dark()`), and every console colour gets a light counterpart: custom heading/bold/code/list hues are darkened with `color-mix(in srgb, <colour> 62%, #000)`, while fixed colours (italic, links, blockquotes, rules) use hand-picked light values. Selection stays readable because the forced text colour no longer stays white.
-
----
-
-## 🎨 Design Tokens Reference
-
-| Markdown Element | TUI Source Token | HEX Color | Visual Preview |
+| Your OpenCode Version | What to Use | Path in This Repo | Notes |
 |---|---|---|---|
-| **Headings (`h1`–`h6`)** | `$hue.accent.200` | `#9d7cd8` | 🪻 Lavender Purple |
-| **Bold (`strong`, `b`)** | `markdown.strong` | `#f5a742` | 🍯 Mustard Amber |
-| **Italic (`em`, `i`)** | `markdown.emphasis` | `#e5c07b` | 🌾 Golden |
-| **Inline code (`code`)** | `$hue.green.200` | `#7fd88f` | 🍃 Mint Green |
-| **Numbered lists (`ol`)** | `$hue.cyan.200` | `#56b6c2` | 🌊 Cyan Blue |
-| **Bullet lists (`ul`)** | `$hue.interactive.200` | `#fab283` | 🍑 Peach Orange |
-| **Links (`a`)** | `$hue.cyan.200` | `#56b6c2` | 🌊 Cyan Blue |
-| **Blockquotes (`blockquote`)** | `markdown.blockQuote` | `#e5c07b` | 🌾 Golden |
-| **Dividers (`hr`)** | `$hue.neutral.400` | `#484848` | ⬛ Graphite |
-| **Inactive Sidebar Items** | `text-v2-text-text-faint` | `#8a8a8a` | 🔘 Balanced Silver |
-| **Active Session** | `text-v2-text-text-base` | `#ffffff` | ⚪ Bright White |
-| **Prompt Input** | `formfield.base` | `#ffffff` | ⚪ Pure White |
+| **Desktop `>= 2.6.0` (Rune)** | **Native Theme JSON** *(simplest)* or **Psychoscript Plugin** | [`themes/opencode-desktop-terminal.json`](./themes/opencode-desktop-terminal.json) or [`gui/`](./gui/) | UI surfaces, sidebar contrast, links, and fenced code `syntax-*` work on stock `2.6.0+`. Full Markdown prose colors (`markdown-*`) require [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517) (verified on custom Windows x64 build). |
+| **CLI / TUI (all versions)** | **TUI Theme JSON** | [`themes/opencode-tui.json`](./themes/opencode-tui.json) | Full native TUI Markdown + syntax colors. |
+| **Desktop `<= 2.5.1` (Electron)** | **Legacy Electron Plugin** | [`legacy/electron-plugin/`](./legacy/electron-plugin/) | Frozen archive for pre-Rune Electron builds. |
+| **Web `<= 2.5.1` (DOM)** | **Legacy Chrome Extension** | [`legacy/web-extension/`](./legacy/web-extension/) | Frozen archive for pre-Rune Web builds. |
+
+*(Related upstream issues/PR: [#61221](https://github.com/anomalyco/opencode/issues/61221), [#72255](https://github.com/anomalyco/opencode/issues/72255), and our Rune PR [#73517](https://github.com/anomalyco/opencode/pull/73517)).*
 
 ---
 
-## 🌐 Web version (Chrome extension)
+## 🚀 Installation for OpenCode Desktop `>= 2.6.0` (Rune)
 
-The same console TUI palette is also available for **OpenCode Web** as a Chrome extension (Manifest V3, no build step), imported here under [`web-extension/`](./web-extension/README.md):
+### Option A: Standalone Native Theme JSON (Recommended, zero plugins)
 
-- Applies to **all session text** — assistant markdown, user messages, plain-text parts, reasoning and bash output.
-- Same settings as the desktop plugin: scope (`Override specific theme only` / `Apply to all themes`), target theme (all 47 web themes) and the six terminal tokens.
-- Works on `localhost` / `127.0.0.1` out of the box; any remote or tunneled address can be enabled per-site from the popup.
+OpenCode Desktop `2.6.0+` natively discovers and live-reloads custom themes from `~/.config/opencode/themes/` (or `$OPENCODE_CONFIG_DIR/themes/`):
 
-Install: open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select this `web-extension/` directory.  
-📄 [English documentation](./web-extension/README.md) · 📄 [Документация на русском](./web-extension/README_RU.md)
+1. Copy [`themes/opencode-desktop-terminal.json`](./themes/opencode-desktop-terminal.json) into your OpenCode themes folder:
+   - **macOS / Linux:** `~/.config/opencode/themes/opencode-desktop-terminal.json`
+   - **Windows:** `%USERPROFILE%\.config\opencode\themes\opencode-desktop-terminal.json`
+2. Open **Settings → Appearance → Theme** and select **OpenCode Terminal (TUI)**.
 
----
+### Option B: Psychoscript GUI Plugin (`gui/`)
 
-## 🚀 Installation
+This repository's root `package.json` (`v2.0.0`) exports `./gui-experimental` pointing directly to [`gui/plugin.toml`](./gui/plugin.toml) (zero-build Psychoscript plugin using `ctx.AddTheme()`):
 
-### Option 1: Local Plugin (Recommended)
+1. Clone into `~/.config/opencode/plugins/opencode-desktop-terminal-theme` (or install with `opencode plugin add`).
+2. Select **OpenCode Terminal (TUI)** in **Settings → Appearance → Theme**.
 
-1. Clone repository to your OpenCode plugins directory:
-   ```bash
-   mkdir -p ~/.config/opencode/plugins
-   git clone https://github.com/Realmagnum/opencode-desktop-terminal-theme.git ~/.config/opencode/plugins/opencode-desktop-terminal-theme
-   ```
-
-2. Register the plugin in `~/.config/opencode/opencode.json` (or `opencode.jsonc`):
-   ```json
-   {
-     "plugins": [
-       "opencode-desktop-terminal-theme"
-     ]
-   }
-   ```
-
-3. Reload OpenCode Desktop by pressing **`Cmd + R`** (or restarting the application).
+> **Note on Markdown prose colors in stock `2.6.0`–`2.6.4`:**  
+> Stock Rune Desktop ignores `markdown-*` tokens in `markdown_style()`, so headings, bold, and inline code remain monochrome until [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517) is merged (or when running a build containing that patch). Once supported by the host, this theme automatically activates lavender headings, amber bold, mint inline code without the grey pill, golden blockquotes with cyan bar, and subtle horizontal rules.
 
 ---
 
-### Option 2: Symlink from workspace
+## 🎨 Design Tokens Reference (Dark / Light)
 
-```bash
-ln -s "$(pwd)" ~/.config/opencode/plugins/opencode-desktop-terminal-theme
-```
+| Element | Token (`v2Overrides` / `overrides`) | Dark HEX | Light HEX |
+|---|---|---|---|
+| **Headings (`h1`–`h6`)** | `markdown-heading` | `#9d7cd8` | `#614d86` |
+| **Bold (`strong`)** | `markdown-strong` | `#f5a742` | `#986729` |
+| **Inline code text** | `markdown-code` | `#7fd88f` | `#2d7a46` |
+| **Inline code background** | `markdown-code-background` | `#00000000` (transparent) | `#00000000` (transparent) |
+| **Links** | `markdown-link` / `text-text-accent` | `#56b6c2` | `#0b6e7f` |
+| **Blockquote text / bar** | `markdown-quote` / `markdown-quote-rule` | `#e5c07b` / `#56b6c2` | `#7a5c12` / `#0b6e7f` |
+| **Horizontal rule (`hr`)** | `markdown-horizontal-rule` | `#484848` | `#d4d4d4` |
+| **Inactive sidebar / icons** | `text-text-faint` / `icon-icon-muted` | `#8a8a8a` | `#555555` |
+| **Prose / Composer text** | `text-text-base` / `text-stronger` | `#eeeeee` / `#ffffff` | `#242424` / `#111111` |
+| **Fenced code syntax** | `syntax-*` | TUI palette | TUI light palette |
 
 ---
 
@@ -110,26 +66,21 @@ ln -s "$(pwd)" ~/.config/opencode/plugins/opencode-desktop-terminal-theme
 
 ```text
 opencode-desktop-terminal-theme/
-├── gui-experimental.cjs      # GUI plugin entrypoint (CommonJS)
-├── dist/
-│   └── gui-experimental.cjs # Distribution entrypoint
-├── src/
-│   └── index.js             # Plugin root entry
+├── AGENTS.md                           # Compatibility matrix & rules for AI agents
+├── gui/                                # OpenCode Desktop >= 2.6.0 (Psychoscript plugin)
+│   ├── plugin.toml                     # Manifest (contract = "1.15")
+│   └── init.js                         # ctx.AddTheme() registration
 ├── themes/
-│   └── opencode-tui.json    # Original TUI theme specification
-├── web-extension/            # Chrome extension for OpenCode Web (see its README)
-├── package.json
-├── LICENSE                   # MIT License
-├── README.md                 # English documentation
-└── README_RU.md              # Russian documentation
+│   ├── opencode-desktop-terminal.json  # Standalone native theme for Desktop >= 2.6.0
+│   └── opencode-tui.json               # TUI theme for CLI/TUI (all versions)
+├── legacy/                             # Archived solutions for OpenCode <= 2.5.1
+│   ├── electron-plugin/                # Legacy Electron CSS-injection plugin
+│   └── web-extension/                  # Legacy Chrome MV3 extension for Web DOM
+├── package.json                        # v2.0.0 ("./gui-experimental": "./gui/plugin.toml")
+├── README.md
+├── README_RU.md
+└── LICENSE
 ```
-
----
-
-## 🛡️ Stability & Compatibility
-
-- **Survives Desktop Updates**: The plugin lives in your user configuration directory (`~/.config/opencode/`), so app updates will not overwrite it.
-- **Universal compatibility**: Enhances markdown styling across all dark themes in OpenCode Desktop.
 
 ---
 
