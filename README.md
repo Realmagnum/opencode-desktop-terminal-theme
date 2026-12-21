@@ -16,9 +16,9 @@ Pick the artifact that matches your OpenCode version:
 | **Desktop `>= 2.6.0` (Rune)** | **Native Theme JSON** *(simplest)* or **Psychoscript Plugin** | [`themes/opencode-desktop-terminal.json`](./themes/opencode-desktop-terminal.json) or [`gui/`](./gui/) | UI surfaces, sidebar contrast, links, and fenced code `syntax-*` work on stock `2.6.0+`. Full Markdown prose colors (`markdown-*`) require [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517) (verified on custom Windows x64 build). |
 | **CLI / TUI (all versions)** | **TUI Theme JSON** | [`themes/opencode-tui.json`](./themes/opencode-tui.json) | Full native TUI Markdown + syntax colors. |
 | **Desktop `<= 2.5.1` (Electron)** | **Legacy Electron Plugin** | [`legacy/electron-plugin/`](./legacy/electron-plugin/) | Frozen archive for pre-Rune Electron builds. |
-| **Web `>= 2.6.0` & `<= 2.5.1`** | **Chrome Extension (`v2.0.0`)** | [`web-extension/`](./web-extension/) | Dual-mode: intercepts `themes.json` on Rune Web `>= 2.6.0` (also registers `OpenCode Terminal (TUI)`), and falls back to CSS injection on legacy `<= 2.5.1`. |
+| **Web `>= 2.6.0` & `<= 2.5.1`** | **Chrome Extension (`v2.1.0`)** | [`web-extension/`](./web-extension/) | Dual-mode: intercepts `themes.json` on Rune Web `>= 2.6.0` (also registers `OpenCode Terminal (TUI)`), and falls back to CSS injection on legacy `<= 2.5.1`. |
 
-*(Related upstream issues/PR: [#61221](https://github.com/anomalyco/opencode/issues/61221), [#72255](https://github.com/anomalyco/opencode/issues/72255), and our Rune PR [#73517](https://github.com/anomalyco/opencode/pull/73517)).*
+*(Related upstream issues/PR: [#61221](https://github.com/anomalyco/opencode/issues/61221), [#72255](https://github.com/anomalyco/opencode/issues/72255), [#74453](https://github.com/anomalyco/opencode/issues/74453), our Rune PR [#73517](https://github.com/anomalyco/opencode/pull/73517), and the `rune-kit` follow-up [Realmagnum/rune#1](https://github.com/Realmagnum/rune/pull/1)).*
 
 ---
 
@@ -35,7 +35,7 @@ OpenCode Desktop `2.6.0+` natively discovers and live-reloads custom themes from
 
 ### Option B: Psychoscript GUI Plugin (`gui/`)
 
-This repository's root `package.json` (`v2.0.0`) exports `./gui-experimental` pointing directly to [`gui/plugin.toml`](./gui/plugin.toml) (zero-build Psychoscript plugin using `ctx.AddTheme()`):
+This repository's root `package.json` (`v2.1.0`) exports `./gui-experimental` pointing directly to [`gui/plugin.toml`](./gui/plugin.toml) (zero-build Psychoscript plugin using `ctx.AddTheme()`):
 
 1. Clone into `~/.config/opencode/plugins/opencode-desktop-terminal-theme` (or install with `opencode plugin add`).
 2. Select **OpenCode Terminal (TUI)** in **Settings → Appearance → Theme**.
@@ -51,11 +51,14 @@ This repository's root `package.json` (`v2.0.0`) exports `./gui-experimental` po
 |---|---|---|---|
 | **Headings (`h1`–`h6`)** | `markdown-heading` | `#9d7cd8` | `#614d86` |
 | **Bold (`strong`)** | `markdown-strong` | `#f5a742` | `#986729` |
+| **Italic (`emph`)** *(requires `rune-kit` follow-up)* | `markdown-emph` | `#e5c07b` | `#7a5c12` |
 | **Inline code text** | `markdown-code` | `#7fd88f` | `#2d7a46` |
 | **Inline code background** | `markdown-code-background` | `#00000000` (transparent) | `#00000000` (transparent) |
 | **Links** | `markdown-link` / `text-text-accent` | `#56b6c2` | `#0b6e7f` |
 | **Blockquote text / bar** | `markdown-quote` / `markdown-quote-rule` | `#e5c07b` / `#56b6c2` | `#7a5c12` / `#0b6e7f` |
 | **Horizontal rule (`hr`)** | `markdown-horizontal-rule` | `#484848` | `#d4d4d4` |
+| **Bullet list marker (`•`)** *(requires `rune-kit` follow-up)* | `markdown-list-item` | `#fab283` | `#9b6e51` |
+| **Numbered list marker (`1.`)** *(requires `rune-kit` follow-up)* | `markdown-list-enumeration` | `#56b6c2` | `#0b6e7f` |
 | **Inactive sidebar / icons** | `text-text-faint` / `icon-icon-muted` | `#8a8a8a` | `#555555` |
 | **Prose / Composer text** | `text-text-base` / `text-stronger` | `#eeeeee` / `#ffffff` | `#242424` / `#111111` |
 | **Fenced code syntax** | `syntax-*` | TUI palette | TUI light palette |
@@ -76,7 +79,7 @@ opencode-desktop-terminal-theme/
 ├── web-extension/                      # Chrome MV3 extension for OpenCode Web >= 2.6.0 (Rune) & <= 2.5.1
 ├── legacy/                             # Archived solutions for OpenCode Desktop <= 2.5.1
 │   └── electron-plugin/                # Legacy Electron CSS-injection plugin
-├── package.json                        # v2.0.0 ("./gui-experimental": "./gui/plugin.toml")
+├── package.json                        # v2.1.0 ("./gui-experimental": "./gui/plugin.toml")
 ├── README.md
 ├── README_RU.md
 └── LICENSE

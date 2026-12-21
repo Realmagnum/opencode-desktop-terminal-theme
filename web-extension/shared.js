@@ -279,6 +279,7 @@ ${prefix}[data-component="dock-prompt"] textarea {
       "syntax-diff-delete": "#c53b53ff",
       "markdown-heading": toRgbaHex(headings, "#9d7cd8ff"),
       "markdown-strong": toRgbaHex(bold, "#f5a742ff"),
+      "markdown-emph": "#e5c07bff",
       "markdown-code": toRgbaHex(inlineCode, "#7fd88fff"),
       "markdown-code-background": "#00000000",
       "markdown-link": toRgbaHex(listNumbers, "#56b6c2ff"),
@@ -286,6 +287,8 @@ ${prefix}[data-component="dock-prompt"] textarea {
       "markdown-quote": "#e5c07bff",
       "markdown-quote-rule": toRgbaHex(listNumbers, "#56b6c2ff"),
       "markdown-horizontal-rule": "#484848ff",
+      "markdown-list-item": toRgbaHex(listBullets, "#fab283ff"),
+      "markdown-list-enumeration": toRgbaHex(listNumbers, "#56b6c2ff"),
     }
 
     const light = {
@@ -319,6 +322,7 @@ ${prefix}[data-component="dock-prompt"] textarea {
       "syntax-diff-delete": "#c53b53ff",
       "markdown-heading": darkenForLight(headings, "#9d7cd8ff"),
       "markdown-strong": darkenForLight(bold, "#f5a742ff"),
+      "markdown-emph": "#7a5c12ff",
       "markdown-code": darkenForLight(inlineCode, "#7fd88fff"),
       "markdown-code-background": "#00000000",
       "markdown-link": "#0b6e7fff",
@@ -326,6 +330,11 @@ ${prefix}[data-component="dock-prompt"] textarea {
       "markdown-quote": "#7a5c12ff",
       "markdown-quote-rule": "#0b6e7fff",
       "markdown-horizontal-rule": "#d4d4d4ff",
+      "markdown-list-item": darkenForLight(listBullets, "#fab283ff"),
+      "markdown-list-enumeration":
+        listNumbers.toLowerCase() === DEFAULTS.listNumbersColor
+          ? "#0b6e7fff"
+          : darkenForLight(listNumbers, "#56b6c2ff"),
     }
 
     return { light, dark }

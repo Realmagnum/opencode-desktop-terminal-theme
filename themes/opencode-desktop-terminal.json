@@ -48,13 +48,16 @@
       "border-border-muted": "#d4d4d4",
       "markdown-heading": "#614d86",
       "markdown-strong": "#986729",
+      "markdown-emph": "#7a5c12",
       "markdown-code": "#2d7a46",
       "markdown-code-background": "#00000000",
       "markdown-link": "#0b6e7f",
       "markdown-link-hover": "#077786",
       "markdown-quote": "#7a5c12",
       "markdown-quote-rule": "#0b6e7f",
-      "markdown-horizontal-rule": "#d4d4d4"
+      "markdown-horizontal-rule": "#d4d4d4",
+      "markdown-list-item": "#9b6e51",
+      "markdown-list-enumeration": "#0b6e7f"
     }
   },
   "dark": {
@@ -104,13 +107,16 @@
       "border-border-muted": "#303030",
       "markdown-heading": "#9d7cd8",
       "markdown-strong": "#f5a742",
+      "markdown-emph": "#e5c07b",
       "markdown-code": "#7fd88f",
       "markdown-code-background": "#00000000",
       "markdown-link": "#56b6c2",
       "markdown-link-hover": "#68d0dd",
       "markdown-quote": "#e5c07b",
       "markdown-quote-rule": "#56b6c2",
-      "markdown-horizontal-rule": "#484848"
+      "markdown-horizontal-rule": "#484848",
+      "markdown-list-item": "#fab283",
+      "markdown-list-enumeration": "#56b6c2"
     }
   }
 }

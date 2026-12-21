@@ -1,6 +1,6 @@
 id = "terminal-theme"
 name = "OpenCode Terminal Theme"
-version = "2.0.0"
+version = "2.1.0"
 contract = "1.15"
 description = "Authentic OpenCode TUI terminal palette and Markdown color tokens for OpenCode Desktop 2.6+ (Rune)."
 entry = "init.js"

@@ -1,7 +1,8 @@
 // OpenCode Desktop 2.6+ (Rune) Psychoscript GUI plugin.
 // Registers the OpenCode Terminal (TUI) theme via ctx.AddTheme().
 // Standard UI surfaces, sidebar readability, links, and fenced code syntax-* work on stock 2.6+;
-// markdown-* prose tokens activate automatically when the host applies them (anomalyco/opencode#73517).
+// core markdown-* prose tokens activate with anomalyco/opencode#73517, and extended tokens
+// (markdown-emph, markdown-list-item, markdown-list-enumeration) activate with Realmagnum/rune#1 + follow-up.
 
 const plugin = require("@opencode/plugin");
 
@@ -55,6 +56,7 @@ const TERMINAL_THEME = {
       "border-border-muted": "#d4d4d4",
       "markdown-heading": "#614d86",
       "markdown-strong": "#986729",
+      "markdown-emph": "#7a5c12",
       "markdown-code": "#2d7a46",
       "markdown-code-background": "#00000000",
       "markdown-link": "#0b6e7f",
@@ -62,6 +64,8 @@ const TERMINAL_THEME = {
       "markdown-quote": "#7a5c12",
       "markdown-quote-rule": "#0b6e7f",
       "markdown-horizontal-rule": "#d4d4d4",
+      "markdown-list-item": "#9b6e51",
+      "markdown-list-enumeration": "#0b6e7f",
     },
   },
   dark: {
@@ -111,6 +115,7 @@ const TERMINAL_THEME = {
       "border-border-muted": "#303030",
       "markdown-heading": "#9d7cd8",
       "markdown-strong": "#f5a742",
+      "markdown-emph": "#e5c07b",
       "markdown-code": "#7fd88f",
       "markdown-code-background": "#00000000",
       "markdown-link": "#56b6c2",
@@ -118,6 +123,8 @@ const TERMINAL_THEME = {
       "markdown-quote": "#e5c07b",
       "markdown-quote-rule": "#56b6c2",
       "markdown-horizontal-rule": "#484848",
+      "markdown-list-item": "#fab283",
+      "markdown-list-enumeration": "#56b6c2",
     },
   },
 };
