@@ -18,7 +18,7 @@
 | **Desktop `<= 2.5.1` (Electron)** | **Legacy Electron-плагин** | [`legacy/electron-plugin/`](./legacy/electron-plugin/) | Замороженный архив для старых Electron-сборок. |
 | **Web `>= 2.6.0` и `<= 2.5.1`** | **Chrome-расширение (`v2.1.0`)** | [`web-extension/`](./web-extension/) | Двухрежимное: перехватывает `themes.json` в Rune Web `>= 2.6.0` (и добавляет тему `OpenCode Terminal (TUI)`), а на старом `<= 2.5.1` инжектирует CSS. |
 
-*(Связанные upstream-обсуждения и PR: [#61221](https://github.com/anomalyco/opencode/issues/61221), [#72255](https://github.com/anomalyco/opencode/issues/72255), [#74453](https://github.com/anomalyco/opencode/issues/74453), наш PR для Rune [#73517](https://github.com/anomalyco/opencode/pull/73517) и follow-up для `rune-kit` [Realmagnum/rune#1](https://github.com/Realmagnum/rune/pull/1)).*
+*(Связанные upstream-обсуждения и PR: [#61221](https://github.com/anomalyco/opencode/issues/61221), [#72255](https://github.com/anomalyco/opencode/issues/72255), [#74453](https://github.com/anomalyco/opencode/issues/74453), [#77382](https://github.com/anomalyco/opencode/issues/77382), влитая поддержка в `rune-kit` [anomalyco/rune#11366](https://github.com/anomalyco/rune/pull/11366) и наш PR для Rune Desktop/Web [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517)).*
 
 ---
 
@@ -40,8 +40,8 @@ OpenCode Desktop `2.6.0+` умеет сам подхватывать и пере
 1. Клонируйте репозиторий в `~/.config/opencode/plugins/opencode-desktop-terminal-theme` (или установите через `opencode plugin add`).
 2. Выберите **OpenCode Terminal (TUI)** в **Settings → Appearance → Theme**.
 
-> **Про цвета Markdown на стоковом `2.6.0`–`2.6.4`:**  
-> В стоковом Rune Desktop функция `markdown_style()` пока не читает токены `markdown-*`, поэтому заголовки, жирный текст и инлайн-код остаются монохромными до принятия [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517) (или при использовании сборки с этим патчем). Как только хост поддерживает токены, тема автоматически раскрашивает заголовки в лавандовый, жирный в янтарный, инлайн-код в салатовый без серой плашки, цитаты в золотистый с бирюзовой полосой и делители `hr`.
+> **Про цвета Markdown на стоковом `2.6.0`–`2.7.x` (до #73517):**  
+> В стоковом Rune Desktop функция `markdown_style()` пока не читает токены `markdown-*`, поэтому заголовки, жирный текст, курсив, инлайн-код и маркеры списков остаются монохромными до принятия [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517) (или при использовании сборки с этим патчем). Как только хост поддерживает токены, тема автоматически раскрашивает заголовки в лавандовый, жирный в янтарный, курсив в золотистый, инлайн-код в салатовый без серой плашки, маркеры списков (`•` / `1.`), цитаты с бирюзовой полосой и делители `hr`.
 
 ---
 
@@ -51,14 +51,14 @@ OpenCode Desktop `2.6.0+` умеет сам подхватывать и пере
 |---|---|---|---|
 | **Заголовки (`h1`–`h6`)** | `markdown-heading` | `#9d7cd8` | `#614d86` |
 | **Жирный текст (`strong`)** | `markdown-strong` | `#f5a742` | `#986729` |
-| **Курсив (`emph`)** *(требует follow-up в `rune-kit`)* | `markdown-emph` | `#e5c07b` | `#7a5c12` |
-| **Текст инлайн-кода** | `markdown-code` | `#7fd88f` | `#2d7a46` |
+| **Курсив (`emph`)** | `markdown-emph` | `#e5c07b` | `#7a5c12` |
+| **Текст инлайн-кода** | `markdown-code` / `text-text-code-accent` | `#7fd88f` | `#2d7a46` |
 | **Фон инлайн-кода** | `markdown-code-background` | `#00000000` (прозрачный) | `#00000000` (прозрачный) |
-| **Ссылки** | `markdown-link` / `text-text-accent` | `#56b6c2` | `#0b6e7f` |
+| **Ссылки и пути к файлам** | `markdown-link` / `text-text-accent` / `text-text-code-path` | `#56b6c2` | `#0b6e7f` |
 | **Цитаты (текст / полоса)** | `markdown-quote` / `markdown-quote-rule` | `#e5c07b` / `#56b6c2` | `#7a5c12` / `#0b6e7f` |
 | **Разделители (`hr`)** | `markdown-horizontal-rule` | `#484848` | `#d4d4d4` |
-| **Буллеты списков (`•`)** *(требует follow-up в `rune-kit`)* | `markdown-list-item` | `#fab283` | `#9b6e51` |
-| **Нумерация списков (`1.`)** *(требует follow-up в `rune-kit`)* | `markdown-list-enumeration` | `#56b6c2` | `#0b6e7f` |
+| **Буллеты списков (`•`)** | `markdown-list-item` | `#fab283` | `#9b6e51` |
+| **Нумерация списков (`1.`)** | `markdown-list-enumeration` | `#56b6c2` | `#0b6e7f` |
 | **Неактивные вкладки / иконки** | `text-text-faint` / `icon-icon-muted` | `#8a8a8a` | `#555555` |
 | **Проза / поле ввода** | `text-text-base` / `text-stronger` | `#eeeeee` / `#ffffff` | `#242424` / `#111111` |
 | **Подсветка блоков кода** | `syntax-*` | Палитра TUI | Светлая палитра TUI |

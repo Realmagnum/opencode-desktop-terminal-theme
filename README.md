@@ -18,7 +18,7 @@ Pick the artifact that matches your OpenCode version:
 | **Desktop `<= 2.5.1` (Electron)** | **Legacy Electron Plugin** | [`legacy/electron-plugin/`](./legacy/electron-plugin/) | Frozen archive for pre-Rune Electron builds. |
 | **Web `>= 2.6.0` & `<= 2.5.1`** | **Chrome Extension (`v2.1.0`)** | [`web-extension/`](./web-extension/) | Dual-mode: intercepts `themes.json` on Rune Web `>= 2.6.0` (also registers `OpenCode Terminal (TUI)`), and falls back to CSS injection on legacy `<= 2.5.1`. |
 
-*(Related upstream issues/PR: [#61221](https://github.com/anomalyco/opencode/issues/61221), [#72255](https://github.com/anomalyco/opencode/issues/72255), [#74453](https://github.com/anomalyco/opencode/issues/74453), our Rune PR [#73517](https://github.com/anomalyco/opencode/pull/73517), and the `rune-kit` follow-up [Realmagnum/rune#1](https://github.com/Realmagnum/rune/pull/1)).*
+*(Related upstream issues/PRs: [#61221](https://github.com/anomalyco/opencode/issues/61221), [#72255](https://github.com/anomalyco/opencode/issues/72255), [#74453](https://github.com/anomalyco/opencode/issues/74453), [#77382](https://github.com/anomalyco/opencode/issues/77382), merged `rune-kit` support [anomalyco/rune#11366](https://github.com/anomalyco/rune/pull/11366), and our Rune Desktop/Web PR [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517)).*
 
 ---
 
@@ -40,8 +40,8 @@ This repository's root `package.json` (`v2.1.0`) exports `./gui-experimental` po
 1. Clone into `~/.config/opencode/plugins/opencode-desktop-terminal-theme` (or install with `opencode plugin add`).
 2. Select **OpenCode Terminal (TUI)** in **Settings → Appearance → Theme**.
 
-> **Note on Markdown prose colors in stock `2.6.0`–`2.6.4`:**  
-> Stock Rune Desktop ignores `markdown-*` tokens in `markdown_style()`, so headings, bold, and inline code remain monochrome until [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517) is merged (or when running a build containing that patch). Once supported by the host, this theme automatically activates lavender headings, amber bold, mint inline code without the grey pill, golden blockquotes with cyan bar, and subtle horizontal rules.
+> **Note on Markdown prose colors in stock `2.6.0`–`2.7.x` (before #73517):**  
+> Stock Rune Desktop ignores `markdown-*` tokens in `markdown_style()`, so headings, bold, italic, inline code, and list markers remain monochrome until [anomalyco/opencode#73517](https://github.com/anomalyco/opencode/pull/73517) is merged (or when running a build containing that patch). Once supported by the host, this theme automatically activates lavender headings, amber bold, golden italic, mint inline code without the grey pill, colored list markers (`•` / `1.`), golden blockquotes with cyan bar, and subtle horizontal rules.
 
 ---
 
@@ -51,14 +51,14 @@ This repository's root `package.json` (`v2.1.0`) exports `./gui-experimental` po
 |---|---|---|---|
 | **Headings (`h1`–`h6`)** | `markdown-heading` | `#9d7cd8` | `#614d86` |
 | **Bold (`strong`)** | `markdown-strong` | `#f5a742` | `#986729` |
-| **Italic (`emph`)** *(requires `rune-kit` follow-up)* | `markdown-emph` | `#e5c07b` | `#7a5c12` |
-| **Inline code text** | `markdown-code` | `#7fd88f` | `#2d7a46` |
+| **Italic (`emph`)** | `markdown-emph` | `#e5c07b` | `#7a5c12` |
+| **Inline code text** | `markdown-code` / `text-text-code-accent` | `#7fd88f` | `#2d7a46` |
 | **Inline code background** | `markdown-code-background` | `#00000000` (transparent) | `#00000000` (transparent) |
-| **Links** | `markdown-link` / `text-text-accent` | `#56b6c2` | `#0b6e7f` |
+| **Links & file-path code links** | `markdown-link` / `text-text-accent` / `text-text-code-path` | `#56b6c2` | `#0b6e7f` |
 | **Blockquote text / bar** | `markdown-quote` / `markdown-quote-rule` | `#e5c07b` / `#56b6c2` | `#7a5c12` / `#0b6e7f` |
 | **Horizontal rule (`hr`)** | `markdown-horizontal-rule` | `#484848` | `#d4d4d4` |
-| **Bullet list marker (`•`)** *(requires `rune-kit` follow-up)* | `markdown-list-item` | `#fab283` | `#9b6e51` |
-| **Numbered list marker (`1.`)** *(requires `rune-kit` follow-up)* | `markdown-list-enumeration` | `#56b6c2` | `#0b6e7f` |
+| **Bullet list marker (`•`)** | `markdown-list-item` | `#fab283` | `#9b6e51` |
+| **Numbered list marker (`1.`)** | `markdown-list-enumeration` | `#56b6c2` | `#0b6e7f` |
 | **Inactive sidebar / icons** | `text-text-faint` / `icon-icon-muted` | `#8a8a8a` | `#555555` |
 | **Prose / Composer text** | `text-text-base` / `text-stronger` | `#eeeeee` / `#ffffff` | `#242424` / `#111111` |
 | **Fenced code syntax** | `syntax-*` | TUI palette | TUI light palette |

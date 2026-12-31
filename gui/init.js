@@ -1,8 +1,8 @@
 // OpenCode Desktop 2.6+ (Rune) Psychoscript GUI plugin.
 // Registers the OpenCode Terminal (TUI) theme via ctx.AddTheme().
-// Standard UI surfaces, sidebar readability, links, and fenced code syntax-* work on stock 2.6+;
-// core markdown-* prose tokens activate with anomalyco/opencode#73517, and extended tokens
-// (markdown-emph, markdown-list-item, markdown-list-enumeration) activate with Realmagnum/rune#1 + follow-up.
+// Standard UI surfaces, sidebar readability, links, code-path links, and fenced code syntax-*
+// work on stock 2.6+; all 12 markdown-* prose tokens (including markdown-emph, markdown-list-item,
+// and markdown-list-enumeration backed by anomalyco/rune#11366) activate with anomalyco/opencode#73517.
 
 const plugin = require("@opencode/plugin");
 
@@ -52,6 +52,8 @@ const TERMINAL_THEME = {
       "icon-icon-muted": "#555555",
       "text-text-accent": "#0b6e7f",
       "text-text-accent-hover": "#077786",
+      "text-text-code-path": "#0b6e7f",
+      "text-text-code-accent": "#2d7a46",
       "border-border-base": "#b8b8b8",
       "border-border-muted": "#d4d4d4",
       "markdown-heading": "#614d86",
@@ -111,6 +113,8 @@ const TERMINAL_THEME = {
       "icon-icon-muted": "#8a8a8a",
       "text-text-accent": "#56b6c2",
       "text-text-accent-hover": "#68d0dd",
+      "text-text-code-path": "#56b6c2",
+      "text-text-code-accent": "#7fd88f",
       "border-border-base": "#484848",
       "border-border-muted": "#303030",
       "markdown-heading": "#9d7cd8",

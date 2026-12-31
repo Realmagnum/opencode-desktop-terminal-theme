@@ -1,4 +1,5 @@
 {
+  "$schema": "https://opencode.ai/desktop-theme.json",
   "id": "opencode-terminal",
   "name": "OpenCode Terminal (TUI)",
   "light": {
@@ -44,6 +45,8 @@
       "icon-icon-muted": "#555555",
       "text-text-accent": "#0b6e7f",
       "text-text-accent-hover": "#077786",
+      "text-text-code-path": "#0b6e7f",
+      "text-text-code-accent": "#2d7a46",
       "border-border-base": "#b8b8b8",
       "border-border-muted": "#d4d4d4",
       "markdown-heading": "#614d86",
@@ -103,6 +106,8 @@
       "icon-icon-muted": "#8a8a8a",
       "text-text-accent": "#56b6c2",
       "text-text-accent-hover": "#68d0dd",
+      "text-text-code-path": "#56b6c2",
+      "text-text-code-accent": "#7fd88f",
       "border-border-base": "#484848",
       "border-border-muted": "#303030",
       "markdown-heading": "#9d7cd8",
